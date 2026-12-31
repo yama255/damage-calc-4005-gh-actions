@@ -2,7 +2,7 @@ name: Damage Calculation Test
 
 on:
   push:
-    branches: [main-2026]
+    branches: [ main-2026 ]
 
 jobs:
   build:
@@ -15,7 +15,7 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: '22.22.0'
-
+    
     - run: yarn install
     - name: Run tests with JUnit as reporter
       run: npx jest --ci --reporters=default --reporters=jest-junit
@@ -25,10 +25,3 @@ jobs:
       with:
         path: ./junit/test-results.xml
       if: always()
-
-        
-
-
-
-
-
